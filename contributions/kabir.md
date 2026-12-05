@@ -1,0 +1,11 @@
+# Kabir - contribution log
+
+Proposed role: Architecture & Docs Lead.
+
+## Updates
+
+<!-- Add real work under this heading using the format below.
+### YYYY-MM-DD - Short task title
+- What I completed:
+- Evidence (PR, commit, or test result link):
+-->
