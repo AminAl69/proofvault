@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProofVault — Team Workspace</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101917;color:#f3f6ee;font:15px/1.5 system-ui,sans-serif}main,header>div,footer{width:min(1100px,calc(100% - 36px));margin:auto}header{border-bottom:1px solid #394743}header>div{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:74px}header strong{font-size:20px}a{color:#c9f4a5;text-underline-offset:4px}section{margin:38px 0}.hero{margin-top:56px;max-width:760px}.label{color:#b9e798;font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:750}h1{font-size:clamp(38px,7vw,72px);letter-spacing:-.065em;line-height:1.04;margin:8px 0 16px}h2{margin:0 0 8px;font-size:24px}h3{margin:0;font-size:21px}p{color:#bfcbc3;margin:8px 0}ol{padding-left:22px;color:#dbe5db}li{margin:5px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin-top:16px}.card,.activity{padding:19px;border:1px solid #44544b;border-radius:14px;background:#1a2723}.card p{min-height:46px}.links{display:flex;gap:15px;align-items:center;flex-wrap:wrap;margin-top:14px}.button{display:inline-block;border-radius:7px;padding:7px 12px;background:#caf3a8;color:#152517;text-decoration:none;font-weight:750}.activity ul{margin:0;padding-left:20px;overflow-wrap:anywhere}time{color:#bfcbc3}footer{padding:5px 0 35px;color:#bfcbc3}.section-head{display:flex;gap:15px;align-items:center;justify-content:space-between;flex-wrap:wrap}:focus-visible{outline:2px solid #e9ffa9;outline-offset:3px}
+</style>
+<header><div><strong>ProofVault</strong><a href="https://github.com/AminAl69/proofvault">Open GitHub repository ↗</a></div></header>
+<main>
+<section class="hero"><div class="label">Team workspace</div><h1>Give every contribution a GitHub record.</h1><p>Find your task, record what you shipped, and see commits from the shared ProofVault repository.</p></section>
+<section><h2>Submit your work</h2><ol><li>Sign in to GitHub with your own account and open your role’s update link.</li><li>Add a dated entry about work you completed. Include the link to your actual code, test, or documentation PR.</li><li>Choose <strong>Commit changes</strong>, create a new branch, and open a pull request into the team website branch. A maintainer can review and merge it with <strong>Create a merge commit</strong> to preserve the individual commits.</li></ol></section>
+<section><h2>Team roles</h2><p>Proposed assignments based on the six-person course structure.</p><div class="grid" id="roles"></div></section>
+<section class="activity"><div class="section-head"><h2>Recent GitHub commits</h2><a id="all" href="https://github.com/AminAl69/proofvault/commits">Browse GitHub history ↗</a></div><p id="status" role="status">Loading repository activity…</p><ul id="commits"></ul></section>
+</main><footer>ProofVault · Blockchain project</footer>
+<script>
+const repo='AminAl69/proofvault';
+const branch='proofvault-team-website';
+const base='https://github.com/'+repo;
+const roles=[
+ ['Alamin','Smart Contract Lead','Lead integration and document registration logic.'],
+ ['Ausru','Smart Contract Lead','Review contract rules, permissions, and event behavior.'],
+ ['Ayon','Frontend & Web3 Engineer','Build the register and verify screens.'],
+ ['Tuhin','Frontend & Web3 Engineer','Connect the wallet and handle transaction states.'],
+ ['Shopnil','Testing & Security Lead','Test failure cases and check testnet deployment.'],
+ ['Kabir','Architecture & Docs Lead','Maintain the architecture, setup guide, and pitch materials.']
+];
+async function request(path){
+ const r=await fetch('https://api.github.com/repos/'+repo+'/'+path,{signal:AbortSignal.timeout(8000)});
+ if(!r.ok) throw new Error('GitHub returned '+r.status);
+ return r.json();
+}
+function render(ref){
+ const grid=document.getElementById('roles');
+ grid.replaceChildren();
+ document.getElementById('all').href=base+'/commits/'+ref;
+ for(const [name,role,task] of roles){
+  const file='contributions/'+name.toLowerCase()+'.md';
+  const card=document.createElement('article');
+  card.className='card';
+  card.innerHTML='<div class="label"></div><h3></h3><p></p><div class="links"><a class="button">Add my update ↗</a><a>Update history ↗</a></div>';
+  card.querySelector('.label').textContent=role;
+  card.querySelector('h3').textContent=name;
+  card.querySelector('p').textContent=task;
+  const [edit,history]=card.querySelectorAll('a');
+  edit.href=base+'/edit/'+ref+'/'+file;
+  history.href=base+'/commits/'+ref+'/'+file;
+  grid.append(card);
+ }
+}
+render(branch);
+(async()=>{
+ const status=document.getElementById('status');
+ try{
+  let ref=branch;
+  try{await request('contents/contributions/alamin.md?ref=main');ref='main';}catch{}
+  render(ref);
+  const items=await request('commits?sha='+ref+'&per_page=8');
+  status.textContent=items.length?'Showing activity on '+ref+'.':'No activity on '+ref+' yet.';
+  for(const item of items){
+   const li=document.createElement('li'),link=document.createElement('a');
+   link.href=base+'/commit/'+item.sha;
+   link.textContent=item.commit.message.split('\n')[0];
+   const author=item.author?.login||item.commit.author?.name||'Unknown author';
+   const day=item.commit.author?.date?.slice(0,10);
+   li.append(link,document.createTextNode(' · '+author+(day?' · '+day:'')));
+   document.getElementById('commits').append(li);
+  }
+ }catch{
+  status.textContent='The live feed is unavailable. Open GitHub history to see commits.';
+ }
+})();
+</script></html>
