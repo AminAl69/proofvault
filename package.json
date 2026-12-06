@@ -4,7 +4,9 @@
   "description": "Blockchain-Based Document Integrity Verification",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "hardhat test",
+    "compile": "hardhat compile",
+    "node": "hardhat node"
   },
   "repository": {
     "type": "git",
