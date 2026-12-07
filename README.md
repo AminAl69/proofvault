@@ -64,6 +64,6 @@ On Vercel or Netlify, set the root directory to `frontend`, the build command to
 `VITE_DEPLOYMENT_BLOCK`. Use a browser-accessible RPC URL.
 
 - [Live demo](https://proofvault-frontend.vercel.app)
-- [Sepolia contract](https://sepolia.etherscan.io/address/0xd648beaa1a33258a29144b4beb8c1d9d7e923a41) (chain ID `11155111`, deployment block `12289986`)
+- [Verified Sepolia contract source](https://sepolia.etherscan.io/address/0xd648beaa1a33258a29144b4beb8c1d9d7e923a41#code) (chain ID `11155111`, deployment block `12289986`)
 - [Deployment transaction](https://sepolia.etherscan.io/tx/0x93bb00d408a7fa4e21f27a697c1b7c879550097c3230b756b12235cc975f34f3)
 - [Sample registration transaction](https://sepolia.etherscan.io/tx/0x10b7b5333ceea1962bcaa93cf05f7fe3f1e10289ff8e2ab1b5f6a0b3ed2b04c9)
